@@ -4,17 +4,17 @@ import tailwindcss from '@tailwindcss/vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-
+const root = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(),],
-  resolve:{
-    alias:{
-      '#components': resolve(dirname(fileURLToPath(import.meta.url)),'src/componets'),
-      '#constants': resolve(dirname(fileURLToPath(import.meta.url)),src/'constants'),
-      '#store': resolve(dirname(fileURLToPath(import.meta.url)),'src/store'),
-      '#hoc': resolve(dirname(fileURLToPath(import.meta.url)),'src/hoc'),
-      '#windows': resolve(dirname(fileURLToPath(import.meta.url)),'src/windows'),
-    }
-  }
-})
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '#components': resolve(root, 'src/components'),
+      '#constants': resolve(root, 'src/constants'),
+      '#store': resolve(root, 'src/store'),
+      '#hoc': resolve(root, 'src/hoc'),
+      '#windows': resolve(root, 'src/windows'),
+    },
+  },
+});
