@@ -44,12 +44,21 @@ const setupTextHover = (container, type) => {
     });
   };
 
+  /*************  ✨ Windsurf Command ⭐  *************/
+  /**
+   * Resets the font weight of all letters in the container
+   * to the base font weight when the mouse leaves the container.
+   * @function
+   * @name handleMouseLeave
+   * @returns {void}
+   */
+  /*******  4038aa23-b79d-40d6-b586-ce12a54f3cc5  *******/
   const handleMouseLeave = () => {
     letters.forEach((letter) => animateLetter(letter, base, 0.3));
   };
 
-  container.addEventListener("mousemove", handleMouseMove);
-  container.addEventListener("mouseleave", handleMouseLeave);
+  container.removeEventListener("mousemove", handleMouseMove);
+  container.removeEventListener("mouseleave", handleMouseLeave);
 
   return () => {
     container.addEventListener("mousemove", handleMouseMove);
